@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETF 투자 절세 가이드</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+    background: #f5f7fa;
+    color: #2d3748;
+    line-height: 1.7;
+    padding: 20px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* 히어로 타이틀 */
+  .hero {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,220,50,0.2);
+    color: #ffd700;
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+  }
+  .hero-icon { font-size: 40px; margin-bottom: 14px; display: block; }
+
+  /* 섹션 헤더 */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 36px 0 16px;
+  }
+  .section-num {
+    background: #1a3a5c;
+    color: #ffd700;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #1a3a5c;
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 2px;
+  }
+
+  /* 공통 카드 */
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  /* 과세 카드 */
+  .tax-card {
+    border-left: 5px solid #2d6a9f;
+  }
+  .tax-card.green { border-left-color: #38a169; }
+  .tax-card.orange { border-left-color: #dd6b20; }
+  .tax-card.red { border-left-color: #e53e3e; }
+
+  .tax-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #1a3a5c;
+    margin-bottom: 14px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 10px;
+  }
+  .badge-blue { background: #ebf4ff; color: #2d6a9f; }
+  .badge-green { background: #f0fff4; color: #276749; }
+  .badge-orange { background: #fffaf0; color: #c05621; }
+  .badge-red { background: #fff5f5; color: #c53030; }
+
+  /* 미니 테이블 */
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .mini-table th {
+    background: #f0f4f8;
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 700;
+    color: #4a5568;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .mini-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+  }
+  .mini-table tr:last-child td { border-bottom: none; }
+  .rate-good { color: #276749; font-weight: 800; }
+  .rate-bad { color: #c53030; font-weight: 800; }
+  .rate-warn { color: #c05621; font-weight: 800; }
+
+  /* 포인트 박스 */
+  .point-box {
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .point-box.tip { background: #fffff0; border: 1px solid #f6e05e; }
+  .point-box.warn { background: #fff5f5; border: 1px solid #fc8181; }
+  .point-box.info { background: #ebf8ff; border: 1px solid #90cdf4; }
+  .point-box.success { background: #f0fff4; border: 1px solid #9ae6b4; }
+  .point-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .point-text { line-height: 1.6; color: #2d3748; }
+
+  /* 절세계좌 카드 */
+  .account-card {
+    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+    border: 1px solid #e0e7ff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+  }
+  .account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .account-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1a3a5c;
+  }
+  .account-sub { font-size: 12px; color: #718096; margin-top: 2px; }
+  .tax-rate-chip {
+    background: #1a3a5c;
+    color: #ffd700;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .account-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .account-table td {
+    padding: 6px 0;
+    border-bottom: 1px dashed #e8edf5;
+    vertical-align: top;
+  }
+  .account-table tr:last-child td { border-bottom: none; }
+  .account-table td:first-child {
+    width: 38%;
+    color: #718096;
+    font-weight: 600;
+  }
+  .account-table td:last-child {
+    font-weight: 700;
+    color: #2d3748;
+  }
+  .benefit-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+  }
+  .benefit-list li {
+    font-size: 13px;
+    padding: 5px 0;
+    display: flex;
+    gap: 6px;
+    color: #2d3748;
+  }
+  .benefit-list li::before { content: '✅'; font-size: 12px; }
+
+  /* 배치맵 테이블 */
+  .map-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 8px;
+  }
+  .map-table th {
+    background: #1a3a5c;
+    color: #fff;
+    padding: 9px 8px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .map-table th:first-child { text-align: left; border-radius: 8px 0 0 0; }
+  .map-table th:last-child { border-radius: 0 8px 0 0; }
+  .map-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+    text-align: center;
+  }
+  .map-table td:first-child { text-align: left; font-weight: 700; color: #2d3748; background: #f8f9fa; }
+  .map-table tr:nth-child(even) td { background: #fafbfc; }
+  .map-table tr:nth-child(even) td:first-child { background: #f0f2f5; }
+  .cell-best {
+    background: #f0fff4 !important;
+    color: #276749;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .cell-ok {
+    color: #2d6a9f;
+    font-size: 14px;
+  }
+  .cell-bad {
+    color: #e53e3e;
+    font-size: 14px;
+  }
+  .cell-note { font-size: 11px; color: #718096; display: block; margin-top: 2px; }
+
+  /* 실전팁 카드 */
+  .tip-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-top: 4px solid #ffd700;
+  }
+  .tip-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffd700;
+    color: #1a3a5c;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .tip-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1a3a5c;
+    margin-bottom: 10px;
+  }
+  .tip-body { font-size: 13.5px; color: #4a5568; line-height: 1.75; }
+
+  .calc-box {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed #e8ecf0;
+  }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-label { color: #718096; }
+  .calc-value { font-weight: 700; color: #2d3748; }
+  .calc-value.save { color: #276749; }
+  .calc-header {
+    font-size: 12px;
+    font-weight: 700;
+    color: #4a5568;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  /* 마무리 박스 */
+  .summary-box {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
+    border-radius: 16px;
+    padding: 28px 26px;
+    margin-top: 32px;
+    color: #fff;
+  }
+  .summary-box h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: #ffd700;
+  }
+  .summary-steps {
+    list-style: none;
+    padding: 0;
+  }
+  .summary-steps li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 13.5px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .summary-steps li:last-child { border-bottom: none; }
+  .step-badge {
+    background: #ffd700;
+    color: #1a3a5c;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #cbd5e0, transparent);
+    margin: 28px 0;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: #a0aec0;
+    margin-top: 20px;
+    padding: 12px;
+    border-top: 1px dashed #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<!-- 히어로 -->
+<div class="hero">
+  <span class="hero-icon">💰</span>
+  <div class="hero-tag">절세 전략 가이드</div>
+  <h1>ETF 투자, 어떻게 담느냐가<br>진짜 수익률을 결정합니다</h1>
+  <p>계좌 배치 하나로 매년 수십~수백만 원 세금 차이 | 노후나침반</p>
+</div>
+
+
+<!-- SECTION 1 -->
+<div class="section-header">
+  <div class="section-num">1</div>
+  <div class="section-title">ETF 과세 체계의 본질</div>
+</div>
+
+<!-- 국내 주식형 -->
+<div class="card tax-card green">
+  <div class="tax-card-title">
+    📈 국내 상장 주식형 ETF
+    <span class="badge badge-green">KODEX 200 · TIGER 코스피</span>
+  </div>
+  <table class="mini-table">
+    <tr><th>구분</th><th>과세 방식</th><th>세율</th></tr>
+    <tr>
+      <td>매매차익</td>
+      <td>비과세</td>
+      <td><span class="rate-good">0%</span></td>
+    </tr>
+    <tr>
+      <td>분배금</td>
+      <td>배당소득세</td>
+      <td><span class="rate-warn">15.4%</span></td>
+    </tr>
+  </table>
+  <div class="point-box success">
+    <span class="point-icon">✅</span>
+    <span class="point-text"><strong>핵심:</strong> 매매차익은 완전 비과세! 분배금이 낮은 성장형 ETF일수록 세금 부담도 줄어듭니다.</span>
+  </div>
+</div>
+
+<!-- 국내 상장 기타 -->
+<div class="card tax-card orange">
+  <div class="tax-card-title">
+    🌐 국내 상장 기타 ETF
+    <span class="badge badge-orange">해외지수 · 채권 · 원자재</span>
+  </div>
+  <table class="mini-table">
+    <tr><th>구분</th><th>과세 방식</th><th>세율</th></tr>
+    <tr>
+      <td>매매차익</td>
+      <td>배당소득세 (보유기간 과세)</td>
+      <td><span class="rate-bad">15.4%</span></td>
+    </tr>
+    <tr>
+      <td>분배금</td>
+      <td>배당소득세</td>
+      <td><span class="rate-bad">15.4%</span></td>
+    </tr>
+  </table>
+  <div class="point-box warn">
+    <span class="point-icon">⚠️</span>
+    <span class="point-text"><strong>함정 주의:</strong> 나스닥 ETF를 일반 계좌에서 팔면 수익의 15.4%가 그냥 날아갑니다. 금융소득 2,000만 원 초과 시 최대 <strong>49.5%</strong>까지 과세!</span>
+  </div>
+</div>
+
+<!-- 미국 직구 -->
+<div class="card tax-card red">
+  <div class="tax-card-title">
+    🇺🇸 해외 상장 ETF (미국 직구)
+    <span class="badge badge-red">QQQ · SPY · SCHD</span>
+  </div>
+  <table class="mini-table">
+    <tr><th>구분</th><th>과세 방식</th><th>세율</th></tr>
+    <tr>
+      <td>매매차익</td>
+      <td>양도소득세 (연 250만 원 공제 후)</td>
+      <td><span class="rate-warn">22%</span></td>
+    </tr>
+    <tr>
+      <td>분배금</td>
+      <td>미국 원천징수</td>
+      <td><span class="rate-warn">15%</span></td>
+    </tr>
+  </table>
+  <div class="point-box info">
+    <span class="point-icon">💡</span>
+    <span class="point-text">양도소득세는 <strong>금융소득종합과세에 합산되지 않습니다.</strong> 아무리 많이 벌어도 22% 단일세율로 끝! 단, 분배금은 금소세 합산 주의.</span>
+  </div>
+</div>
+
+
+<div class="divider"></div>
+
+<!-- SECTION 2 -->
+<div class="section-header">
+  <div class="section-num">2</div>
+  <div class="section-title">3대 절세 계좌 100% 활용법</div>
+</div>
+
+<div class="point-box tip" style="margin-bottom:16px; border-radius:10px;">
+  <span class="point-icon">🔑</span>
+  <span class="point-text"><strong>"세금을 줄이고 싶다면 계좌부터 바꿔라."</strong> 좋은 ETF를 골랐더라도 일반 계좌에 담으면 세금이 수익률을 갉아먹습니다.</span>
+</div>
+
+<!-- ISA -->
+<div class="account-card">
+  <div class="account-header">
+    <div>
+      <div class="account-name">🏦 ISA (개인종합자산관리계좌)</div>
+      <div class="account-sub">손익통산 + 9.9% 분리과세의 핵심 계좌</div>
+    </div>
+    <div class="tax-rate-chip">최대 9.9%</div>
+  </div>
+  <table class="account-table">
+    <tr><td>납입 한도</td><td>연 2,000만 원 (5년간 최대 1억 원)</td></tr>
+    <tr><td>비과세 한도</td><td>일반형 200만 원 / 서민·농어민형 400만 원</td></tr>
+    <tr><td>초과분 과세</td><td>9.9% 분리과세 (일반 15.4% 대비 절약)</td></tr>
+    <tr><td>손익통산</td><td>계좌 내 모든 상품 손익 합산 ✅</td></tr>
+    <tr><td>의무 유지</td><td>3년</td></tr>
+  </table>
+  <ul class="benefit-list">
+    <li>A ETF +500만, B ETF -300만 → 순수익 200만 원에만 과세 (일반 계좌는 이익에만 과세)</li>
+    <li>비과세 한도 초과분도 15.4% → 9.9%로 절약</li>
+    <li>ISA 만기자금을 연금저축으로 이전 시 추가 세액공제 최대 49.5만 원</li>
+  </ul>
+</div>
+
+<!-- 연금저축 -->
+<div class="account-card">
+  <div class="account-header">
+    <div>
+      <div class="account-name">📊 연금저축펀드</div>
+      <div class="account-sub">세액공제 + 과세이연 + 저율 수령의 삼박자</div>
+    </div>
+    <div class="tax-rate-chip">3.3~5.5%</div>
+  </div>
+  <table class="account-table">
+    <tr><td>세액공제</td><td>연 600만 원 한도 (소득별 13.2~16.5%)</td></tr>
+    <tr><td>운용 중 과세</td><td>과세이연 (매매·분배금 세금 없이 복리 운용) ✅</td></tr>
+    <tr><td>수령 시 과세</td><td>연금소득세 3.3~5.5% (나이별 차등)</td></tr>
+    <tr><td>투자 가능</td><td>국내·해외 상장 ETF, 펀드 (레버리지·인버스 제외)</td></tr>
+  </table>
+  <div class="point-box success" style="margin-top:12px;">
+    <span class="point-icon">💡</span>
+    <span class="point-text">세액공제 환급액 자체가 즉각적인 <strong>16.5% 수익률</strong>. 30년 운용 시 매년 15.4% 세금을 안 내고 재투자하면 복리 효과 극대화!</span>
+  </div>
+</div>
+
+<!-- IRP -->
+<div class="account-card">
+  <div class="account-header">
+    <div>
+      <div class="account-name">🔐 IRP (개인형 퇴직연금)</div>
+      <div class="account-sub">연금저축과 합산해 세액공제 최대 900만 원</div>
+    </div>
+    <div class="tax-rate-chip">최대 148.5만원 환급</div>
+  </div>
+  <table class="account-table">
+    <tr><td>세액공제</td><td>연금저축 합산 최대 900만 원</td></tr>
+    <tr><td>운용 중 과세</td><td>과세이연 ✅</td></tr>
+    <tr><td>수령 시 과세</td><td>연금소득세 3.3~5.5%</td></tr>
+    <tr><td>안전자산</td><td>30% 이상 의무 비중 유지</td></tr>
+  </table>
+  <div class="calc-box">
+    <div class="calc-header">💰 연금저축 + IRP 콤보 환급 시뮬레이션</div>
+    <div class="calc-row"><span class="calc-label">연금저축 납입</span><span class="calc-value">600만 원</span></div>
+    <div class="calc-row"><span class="calc-label">IRP 납입</span><span class="calc-value">300만 원</span></div>
+    <div class="calc-row"><span class="calc-label">합산 세액공제 한도</span><span class="calc-value">900만 원</span></div>
+    <div class="calc-row"><span class="calc-label">환급액 (16.5% 적용 시)</span><span class="calc-value save">최대 148.5만 원 ↩</span></div>
+  </div>
+</div>
+
+
+<div class="divider"></div>
+
+<!-- SECTION 3 -->
+<div class="section-header">
+  <div class="section-num">3</div>
+  <div class="section-title">ETF 절세 배치 맵</div>
+</div>
+
+<div class="card" style="padding: 16px; overflow-x: auto;">
+  <table class="map-table">
+    <tr>
+      <th>ETF 종류</th>
+      <th>일반 계좌</th>
+      <th>ISA</th>
+      <th>연금저축·IRP</th>
+    </tr>
+    <tr>
+      <td>🇰🇷 국내 주식형<br><span style="font-size:11px;color:#718096;">KODEX 200 등</span></td>
+      <td class="cell-ok">⭕<span class="cell-note">매매차익 비과세</span></td>
+      <td class="cell-ok">✅<span class="cell-note">분배금 절세</span></td>
+      <td class="cell-ok">✅<span class="cell-note">세액공제+과세이연</span></td>
+    </tr>
+    <tr>
+      <td>🌐 국내 상장 해외지수<br><span style="font-size:11px;color:#718096;">나스닥100, S&P500</span></td>
+      <td class="cell-bad">❌<span class="cell-note">15.4%·금소세 위험</span></td>
+      <td class="cell-best">✅✅<span class="cell-note">최우선 추천!</span></td>
+      <td class="cell-best">✅✅<span class="cell-note">최우선 추천!</span></td>
+    </tr>
+    <tr>
+      <td>💰 국내 상장 채권 ETF</td>
+      <td class="cell-bad">❌<span class="cell-note">이자 과세·금소세</span></td>
+      <td class="cell-best">✅✅<span class="cell-note">이자 절세+손익통산</span></td>
+      <td class="cell-ok">✅<span class="cell-note">과세이연 유리</span></td>
+    </tr>
+    <tr>
+      <td>🥇 원자재 ETF<br><span style="font-size:11px;color:#718096;">금, 원유 등</span></td>
+      <td class="cell-bad">❌<span class="cell-note">매매차익 과세</span></td>
+      <td class="cell-ok">✅<span class="cell-note">손익통산 활용</span></td>
+      <td class="cell-ok">✅<span class="cell-note">과세이연</span></td>
+    </tr>
+    <tr>
+      <td>🇺🇸 미국 상장 ETF<br><span style="font-size:11px;color:#718096;">QQQ, SPY, SCHD</span></td>
+      <td class="cell-ok">🔶<span class="cell-note">양도세22%·금소세분리</span></td>
+      <td class="cell-bad">❌<span class="cell-note">ISA 편입 불가</span></td>
+      <td class="cell-bad">❌<span class="cell-note">연금 편입 불가</span></td>
+    </tr>
+    <tr>
+      <td>⚡ 레버리지·인버스</td>
+      <td class="cell-bad">❌<span class="cell-note">과세+장기보유 비효율</span></td>
+      <td class="cell-ok">✅<span class="cell-note">단기 전술적 활용</span></td>
+      <td class="cell-bad">❌<span class="cell-note">연금 편입 불가</span></td>
+    </tr>
+  </table>
+</div>
+
+<div class="point-box tip" style="border-radius:10px;">
+  <span class="point-icon">🔑</span>
+  <span class="point-text"><strong>핵심 원칙:</strong> 세금이 많이 나오는 ETF일수록 → 절세 계좌에 먼저 담아라! 국내 해외지수·채권 ETF는 절세 계좌 우선 배치가 필수입니다.</span>
+</div>
+
+
+<div class="divider"></div>
+
+<!-- SECTION 4 -->
+<div class="section-header">
+  <div class="section-num">4</div>
+  <div class="section-title">금융소득종합과세를 피하는 실전 팁 3가지</div>
+</div>
+
+<div class="point-box warn" style="border-radius:10px; margin-bottom:16px;">
+  <span class="point-icon">⚠️</span>
+  <span class="point-text">연간 금융소득(이자+배당)이 <strong>2,000만 원을 초과</strong>하면 초과분이 다른 소득과 합산 → 최고 <strong>49.5%</strong>까지 과세!</span>
+</div>
+
+<!-- 팁 1 -->
+<div class="tip-card">
+  <div class="tip-num">💡 TIP 1</div>
+  <div class="tip-title">분배금 많은 ETF는 연금 계좌로 이사시켜라</div>
+  <div class="tip-body">
+    SCHD 같은 고배당 ETF나 채권 ETF는 분배금(이자·배당)이 크기 때문에 일반 계좌에 두면 금소세 합산 폭탄을 맞습니다. 이런 ETF는 국내 상장 버전(예: TIGER 미국배당다우존스)으로 갈아타서 연금저축이나 ISA에 편입하면 분배금이 쌓이는 동안 과세가 없습니다.
+  </div>
+  <div class="point-box warn" style="margin-top:12px;">
+    <span class="point-icon">💬</span>
+    <span class="point-text">"배당을 많이 주는 ETF일수록, 절세 계좌 밖에 두면 배당이 아니라 세금을 받는 겁니다."</span>
+  </div>
+</div>
+
+<!-- 팁 2 -->
+<div class="tip-card">
+  <div class="tip-num">💡 TIP 2</div>
+  <div class="tip-title">손실 ETF를 연말에 팔아 이익을 상쇄하라 (Tax Loss Harvesting)</div>
+  <div class="tip-body">
+    일반 계좌에서 해외지수 ETF로 수익이 난 해라면, 같은 계좌에서 손실 중인 ETF를 연말에 매도해 과세 대상 이익을 줄일 수 있습니다.
+  </div>
+  <div class="calc-box">
+    <div class="calc-header">📊 절세 효과 시뮬레이션</div>
+    <div class="calc-row"><span class="calc-label">A ETF 수익</span><span class="calc-value">+1,000만 원</span></div>
+    <div class="calc-row"><span class="calc-label">B ETF 손실 (12월 매도)</span><span class="calc-value" style="color:#e53e3e;">-400만 원</span></div>
+    <div class="calc-row"><span class="calc-label">과세 대상 축소</span><span class="calc-value">1,000만 → 600만 원</span></div>
+    <div class="calc-row"><span class="calc-label">절세 효과</span><span class="calc-value save">약 61.6만 원 환급 ↩</span></div>
+  </div>
+</div>
+
+<!-- 팁 3 -->
+<div class="tip-card">
+  <div class="tip-num">💡 TIP 3</div>
+  <div class="tip-title">ETF 매도 타이밍을 연도 단위로 분산하라</div>
+  <div class="tip-body">
+    해외 상장 ETF는 연간 250만 원 기본공제가 1년에 딱 한 번입니다. 큰 수익이 났을 때 한 해에 몰아서 팔지 말고 12월과 다음 해 1월로 나눠 매도하면 공제를 두 번 활용할 수 있습니다.
+  </div>
+  <div class="calc-box">
+    <div class="calc-header">📊 분산 매도 절세 시뮬레이션 (수익 1,000만 원 ETF)</div>
+    <div class="calc-row"><span class="calc-label">한 번에 매도 시 세금</span><span class="calc-value" style="color:#e53e3e;">(1,000-250) × 22% = 165만 원</span></div>
+    <div class="calc-row"><span class="calc-label">12월·1월 분산 매도 시</span><span class="calc-value">(500-250) × 22% × 2회 = 110만 원</span></div>
+    <div class="calc-row"><span class="calc-label">절세 효과</span><span class="calc-value save">55만 원 절약 ↩</span></div>
+  </div>
+</div>
+
+
+<!-- 마무리 박스 -->
+<div class="summary-box">
+  <h3>🧭 절세 계좌 활용 우선순위 정리</h3>
+  <ul class="summary-steps">
+    <li>
+      <span class="step-badge">① 우선</span>
+      IRP·연금저축으로 세액공제 먼저 채워라 (연 900만 원, 환급 최대 148만 원)
+    </li>
+    <li>
+      <span class="step-badge">② 다음</span>
+      ISA에 해외지수·채권·원자재 ETF 우선 배치 (손익통산 + 9.9% 분리과세)
+    </li>
+    <li>
+      <span class="step-badge">③ 일반</span>
+      국내 주식형 ETF 또는 미국 직구 ETF (양도세 22%로 금소세 분리)
+    </li>
+    <li>
+      <span class="step-badge">④ 연말</span>
+      Tax Loss Harvesting으로 일반 계좌 수익 상쇄
+    </li>
+    <li>
+      <span class="step-badge">⑤ 필수</span>
+      고배당 ETF는 반드시 절세 계좌 안에서만 운용
+    </li>
+  </ul>
+</div>
+
+<div class="footer-note">
+  📌 본 콘텐츠는 일반적인 정보 제공 목적이며, 개인별 상황에 따라 세무 전문가 상담을 권장합니다.<br>
+  노후나침반 | blog.naver.com/nohu_nachimban
+</div>
+
+</body>
+</html>
